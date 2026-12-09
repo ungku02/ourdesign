@@ -128,6 +128,9 @@ document.addEventListener("DOMContentLoaded", function () {
       product6: "Social Media Template – Our Burger",
       product6Description:
         "Koleksi desain media sosial yang warm dan minimal untuk Our Burger.",
+      product7: "Social Media Template – Berry Donat",
+      product7Description:
+        "Koleksi desain media sosial yang manis dan playful untuk Berry Donat.",
 
       orderButton: "PESAN SEKARANG",
 
@@ -217,6 +220,9 @@ document.addEventListener("DOMContentLoaded", function () {
       product6: "Social Media Template – Our Burger",
       product6Description:
         "A warm and minimal social media design collection for Our Burger.",
+      product7: "Social Media Template – Berry Donat",
+      product7Description:
+        "A sweet and playful social media design collection for Berry Donat.",
 
       orderButton: "ORDER NOW",
 
