@@ -3,8 +3,12 @@ document.addEventListener("DOMContentLoaded", function () {
   // KONFIGURASI
   // =====================================
 
-  const WHATSAPP_NUMBER = "601168175993";
+const WHATSAPP_NUMBERS = {
+    MY: "601168175993", // Your Malaysian WhatsApp
+    ID: "6282360512408" // Your Indonesian friend's WhatsApp
+};
 
+let visitorCountry = "MY";
   let currentLanguage = "id";
   let currentCategory = "all";
 
@@ -29,6 +33,7 @@ document.addEventListener("DOMContentLoaded", function () {
       const location = await response.json();
       if (location && location.success && location.country_code) {
         const countryCode = location.country_code.toUpperCase();
+        visitorCountry = countryCode === "ID" ? "ID" : "MY";
 
         // Indonesia uses Indonesian; all other countries use English.
         currentLanguage = countryCode === "ID" ? "id" : "en";
@@ -36,11 +41,13 @@ document.addEventListener("DOMContentLoaded", function () {
         // Currency follows the visitor's IP country independently.
         currentCurrency = countryCode === "ID" ? "IDR" : "MYR";
       } else {
+        visitorCountry = "MY";
         currentLanguage = "en";
         currentCurrency = "MYR";
       }
     } catch (error) {
       // If IP detection is unavailable, use English and MYR as fallbacks.
+      visitorCountry = "MY";
       currentLanguage = "en";
       currentCurrency = "MYR";
     }
@@ -448,11 +455,16 @@ document.addEventListener("DOMContentLoaded", function () {
   // WHATSAPP
   // =====================================
 
-  function openWhatsApp(message) {
-    const url = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
+function openWhatsApp(message) {
+
+    // Select WhatsApp number based on visitor's country
+    const whatsappNumber =
+        WHATSAPP_NUMBERS[visitorCountry] || WHATSAPP_NUMBERS.MY;
+
+    const url = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(message)}`;
 
     window.open(url, "_blank", "noopener,noreferrer");
-  }
+}
 
   // Pesan produk
 
