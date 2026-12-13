@@ -131,10 +131,13 @@
                 <div class="sidebar-group">
                     <h3 data-i18n="sidebarCategories">Categories</h3>
                     <button class="sidebar-filter active" data-filter="all">
-                        <span data-i18n="filterAll">All Products</span><small>07</small>
+                        <span data-i18n="filterAll">All Products</span><small>08</small>
                     </button>
                     <button class="sidebar-filter" data-filter="social-media">
                         <span data-i18n="categorySocial">Social Media</span><small>07</small>
+                    </button>
+                    <button class="sidebar-filter" data-filter="portfolio">
+                        <span data-i18n="categoryPortfolio">Portfolio</span><small>01</small>
                     </button>
                 </div>
                 <div class="sidebar-note">
@@ -144,7 +147,7 @@
             </aside>
 
             <div class="catalog-main">
-                <div class="product-result"><span id="resultCount">7 products</span></div>
+                <div class="product-result"><span id="resultCount">8 products</span></div>
                 <div class="product-grid" id="productGrid">
 
                     <article class="product-card" data-category="social-media" data-sort-name="sukadonat"
@@ -341,6 +344,33 @@
                             <span>images/sosmed/berrydonat/9.png</span><span>images/sosmed/berrydonat/10.png</span>
                         </div>
                     </article>
+
+                    <article class="product-card" data-category="portfolio" data-sort-name="bold futuristic corporate portfolio" data-sort-order="8"
+                        data-search="portfolio professional corporate futuristic resume cv personal branding job application canva blue green marron"
+                        data-preview-url="https://lynx-vlgkyr.my.canva.site/blue-portfolio">
+                        <div class="product-image-wrapper product-image-portfolio">
+                            <img src="images/portfolio/blue1.png" alt="Bold Futuristic Corporate Portfolio – Blue, Green and Maroon editions">
+                            <button class="favorite-btn" type="button" aria-label="Add to favorites" aria-pressed="false">♡</button>
+                        </div>
+                        <div class="product-info">
+                            <span class="product-category" data-i18n="categoryPortfolio">PORTFOLIO</span>
+                            <h3 data-i18n="product8">Bold Futuristic Corporate Portfolio</h3>
+                            <p data-i18n="product8Description">A bold, futuristic portfolio template for professional profiles, creative work and career applications. Available in three colour variations.</p>
+                            <div class="product-meta">
+                                <span class="product-price" data-price-myr="RM 40.00" data-price-idr="Rp 80.000">RM 40.00</span>
+                                <div class="product-rating"><span class="stars">★★★★★</span><small>3 Colours</small></div>
+                            </div>
+                            <a href="#" class="order-btn" data-product-id="product8" data-i18n="orderButton">ORDER NOW</a>
+                        </div>
+                        <div class="product-gallery-data" hidden>
+                            <span>images/portfolio/blue1.png</span>
+                            <span>images/portfolio/green1.png</span>
+                            <span>images/portfolio/maroon1.png</span>
+                            <span>images/portfolio/green2.png</span>
+                            <span>images/portfolio/maroon2.png</span>
+                            <span>images/portfolio/blue2.png</span>
+                        </div>
+                    </article>
                 </div>
 
                 <!-- PRODUCT DETAIL DRAWER -->
@@ -368,12 +398,22 @@
                             <h2 class="drawer-title" id="drawerTitle"></h2>
                             <div class="drawer-rating" id="drawerRating"></div>
                             <p class="drawer-description" id="drawerDescription"></p>
+                            <div class="portfolio-variant-picker" id="portfolioVariantPicker" hidden>
+                                <span class="variant-label" data-i18n="chooseColour">Choose a colour</span>
+                                <div class="variant-options">
+                                    <button type="button" class="variant-option active" data-variant="Blue" aria-pressed="true"><span class="variant-swatch swatch-blue"></span><span data-i18n="variantBlue">Blue</span></button>
+                                    <button type="button" class="variant-option" data-variant="Green" aria-pressed="false"><span class="variant-swatch swatch-green"></span><span data-i18n="variantGreen">Green</span></button>
+                                    <button type="button" class="variant-option" data-variant="Maroon" aria-pressed="false"><span class="variant-swatch swatch-maroon"></span><span data-i18n="variantMaroon">Maroon</span></button>
+                                </div>
+                            </div>
                             <div class="drawer-price-row">
                                 <span class="drawer-price-label" data-i18n="priceLabel">Product Price</span>
                                 <strong class="drawer-price" id="drawerPrice"></strong>
                             </div>
-                            <button class="drawer-order" id="drawerOrder" type="button" data-i18n="orderButton">ORDER
-                                NOW</button>
+                            <div class="drawer-actions">
+                                <a class="drawer-preview" id="drawerPreview" href="#" target="_blank" rel="noopener noreferrer" data-i18n="previewButton" hidden>PREVIEW TEMPLATE</a>
+                                <button class="drawer-order" id="drawerOrder" type="button" data-i18n="orderButton">ORDER NOW</button>
+                            </div>
                         </div>
                     </div>
                 </aside>

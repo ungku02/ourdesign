@@ -3,12 +3,12 @@ document.addEventListener("DOMContentLoaded", function () {
   // KONFIGURASI
   // =====================================
 
-const WHATSAPP_NUMBERS = {
+  const WHATSAPP_NUMBERS = {
     MY: "601168175993", // Your Malaysian WhatsApp
-    ID: "6282360512408" // Your Indonesian friend's WhatsApp
-};
+    ID: "6282360512408", // Your Indonesian friend's WhatsApp
+  };
 
-let visitorCountry = "MY";
+  let visitorCountry = "MY";
   let currentLanguage = "id";
   let currentCategory = "all";
 
@@ -21,7 +21,9 @@ let visitorCountry = "MY";
       .querySelectorAll(".product-card .product-price")
       .forEach((price) => {
         price.textContent =
-          currentCurrency === "IDR" ? "Rp 50.000" : "RM 25.00";
+          currentCurrency === "IDR"
+            ? price.dataset.priceIdr || "Rp 50.000"
+            : price.dataset.priceMyr || "RM 25.00";
       });
   }
 
@@ -85,6 +87,11 @@ let visitorCountry = "MY";
       categoryInfo: "Infografis",
       categoryPpt: "Desain PPT",
       categoryFolder: "Folder",
+      categoryPortfolio: "Portfolio",
+      chooseColour: "Pilih warna",
+      variantBlue: "Biru",
+      variantGreen: "Hijau",
+      variantMaroon: "Maroon",
 
       categoriesLabel: "JASA DESAIN CUSTOM ORDER",
       categoriesTitle: "Punya Desain Impian?",
@@ -111,6 +118,8 @@ let visitorCountry = "MY";
 
       filterAll: "Semua Produk",
       catalogCollection: "Template Media Sosial",
+      catalogAll: "Semua Produk",
+      catalogPortfolio: "Template Portfolio",
       sidebarCategories: "Kategori",
       sidebarNote: "Template kreatif yang dirancang untuk brand kamu.",
       sortNewest: "Terbaru",
@@ -138,8 +147,12 @@ let visitorCountry = "MY";
       product7: "Social Media Template – Berry Donat",
       product7Description:
         "Koleksi desain media sosial yang manis dan playful untuk Berry Donat.",
+      product8: "Bold Futuristic Corporate Portfolio",
+      product8Description:
+        "Template portfolio profesional dengan gaya futuristik dan bold untuk profil diri, karya kreatif dan lamaran kerja. Tersedia dalam tiga pilihan warna.",
 
       orderButton: "PESAN SEKARANG",
+      previewButton: "LIHAT PREVIEW TEMPLATE",
 
       emptyTitle: "Produk tidak ditemukan",
       emptyDescription: "Coba gunakan kata kunci atau kategori lain.",
@@ -178,6 +191,11 @@ let visitorCountry = "MY";
       categoryInfo: "Infographic",
       categoryPpt: "PPT Design",
       categoryFolder: "Folder",
+      categoryPortfolio: "Portfolio",
+      chooseColour: "Choose a colour",
+      variantBlue: "Blue",
+      variantGreen: "Green",
+      variantMaroon: "Maroon",
 
       categoriesLabel: "CUSTOM DESIGN SERVICES",
       categoriesTitle: "Have a Design in Mind?",
@@ -203,6 +221,8 @@ let visitorCountry = "MY";
 
       filterAll: "All Products",
       catalogCollection: "Social Media Templates",
+      catalogAll: "All Products",
+      catalogPortfolio: "Portfolio Templates",
       sidebarCategories: "Categories",
       sidebarNote: "Thoughtfully designed templates for your brand.",
       sortNewest: "Newest",
@@ -230,8 +250,12 @@ let visitorCountry = "MY";
       product7: "Social Media Template – Berry Donat",
       product7Description:
         "A sweet and playful social media design collection for Berry Donat.",
+      product8: "Bold Futuristic Corporate Portfolio",
+      product8Description:
+        "A bold, futuristic portfolio template for professional profiles, creative work and career applications. Available in three colour variations.",
 
       orderButton: "ORDER NOW",
+      previewButton: "PREVIEW TEMPLATE",
 
       emptyTitle: "No products found",
       emptyDescription: "Try another keyword or category.",
@@ -337,6 +361,15 @@ let visitorCountry = "MY";
     });
 
     resultCount.textContent = `${visibleCount} ${translations[currentLanguage].productCount}`;
+    const catalogTitle = document.querySelector(".catalog-title");
+    if (catalogTitle) {
+      catalogTitle.textContent =
+        currentCategory === "portfolio"
+          ? translations[currentLanguage].catalogPortfolio
+          : currentCategory === "all"
+            ? translations[currentLanguage].catalogAll
+            : translations[currentLanguage].catalogCollection;
+    }
 
     emptyResult.hidden = visibleCount !== 0;
     productGrid.hidden = visibleCount === 0;
@@ -409,7 +442,7 @@ let visitorCountry = "MY";
       const category = this.dataset.categoryLink;
 
       const filterButton = document.querySelector(
-        `.filter-btn[data-filter="${category}"]`,
+        `.sidebar-filter[data-filter="${category}"]`,
       );
 
       if (!filterButton) return;
@@ -455,16 +488,15 @@ let visitorCountry = "MY";
   // WHATSAPP
   // =====================================
 
-function openWhatsApp(message) {
-
+  function openWhatsApp(message) {
     // Select WhatsApp number based on visitor's country
     const whatsappNumber =
-        WHATSAPP_NUMBERS[visitorCountry] || WHATSAPP_NUMBERS.MY;
+      WHATSAPP_NUMBERS[visitorCountry] || WHATSAPP_NUMBERS.MY;
 
     const url = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(message)}`;
 
     window.open(url, "_blank", "noopener,noreferrer");
-}
+  }
 
   // Pesan produk
 
@@ -473,12 +505,28 @@ function openWhatsApp(message) {
       event.preventDefault();
 
       const productId = this.dataset.productId;
+      const productCard = this.closest(".product-card");
+      if (
+        productCard?.dataset.category === "portfolio" &&
+        !productCard.dataset.selectedVariant
+      ) {
+        openProductDrawer(productCard);
+        return;
+      }
 
       const productName = translations[currentLanguage][productId];
+      const selectedVariant =
+        this.closest(".product-card")?.dataset.selectedVariant;
+      const variantText = selectedVariant
+        ? currentLanguage === "id"
+          ? ` (Warna: ${selectedVariant})`
+          : ` (Colour: ${selectedVariant})`
+        : "";
 
       const message =
         translations[currentLanguage].orderMessage +
         productName +
+        variantText +
         translations[currentLanguage].orderMessageEnd;
 
       openWhatsApp(message);
@@ -506,6 +554,12 @@ function openWhatsApp(message) {
   const drawerThumbnails = document.getElementById("drawerThumbnails");
   const galleryCounter = document.getElementById("galleryCounter");
   const drawerOrder = document.getElementById("drawerOrder");
+  const drawerPreview = document.getElementById("drawerPreview");
+  const portfolioVariantPicker = document.getElementById(
+    "portfolioVariantPicker",
+  );
+  const variantButtons =
+    portfolioVariantPicker.querySelectorAll("[data-variant]");
 
   let drawerImages = [];
   let drawerImageIndex = 0;
@@ -573,6 +627,29 @@ function openWhatsApp(message) {
     document.getElementById("drawerCategory").textContent =
       category.textContent;
     document.getElementById("drawerPrice").textContent = price.textContent;
+    const isPortfolio = card.dataset.category === "portfolio";
+    portfolioVariantPicker.hidden = !isPortfolio;
+    drawerPreview.hidden = !isPortfolio;
+
+    const previewUrl = (card.dataset.previewUrl || "").trim();
+
+    const hasPreviewUrl = /^https?:\/\//i.test(previewUrl);
+
+    drawerPreview.href = hasPreviewUrl ? previewUrl : "#";
+    drawerPreview.classList.toggle("is-unconfigured", !hasPreviewUrl);
+    drawerPreview.setAttribute("aria-disabled", String(!hasPreviewUrl));
+    drawerPreview.title = hasPreviewUrl
+      ? "Open Canva template preview"
+      : "Add your Canva preview URL in data-preview-url";
+
+    if (isPortfolio) {
+      card.dataset.selectedVariant = "Blue";
+      variantButtons.forEach((button) => {
+        const selected = button.dataset.variant === "Blue";
+        button.classList.toggle("active", selected);
+        button.setAttribute("aria-pressed", String(selected));
+      });
+    }
     document.getElementById("drawerRating").innerHTML =
       `${rating.querySelector(".stars").textContent}<small>${rating.querySelector("small").textContent}</small>`;
 
@@ -624,6 +701,30 @@ function openWhatsApp(message) {
     if (activeProductCard) {
       activeProductCard.querySelector(".order-btn").click();
     }
+  });
+
+  drawerPreview.addEventListener("click", (event) => {
+    if (drawerPreview.getAttribute("aria-disabled") === "true") {
+      event.preventDefault();
+    }
+  });
+
+  variantButtons.forEach((button) => {
+    button.addEventListener("click", () => {
+      if (!activeProductCard) return;
+      const variant = button.dataset.variant;
+      activeProductCard.dataset.selectedVariant = variant;
+      variantButtons.forEach((item) => {
+        const selected = item === button;
+        item.classList.toggle("active", selected);
+        item.setAttribute("aria-pressed", String(selected));
+      });
+      const coverIndex = { Green: 3, Maroon: 4, Blue: 5 }[variant];
+      if (typeof coverIndex === "number" && drawerImages[coverIndex]) {
+        drawerImageIndex = coverIndex;
+        renderDrawerGallery();
+      }
+    });
   });
 
   // =====================================
