@@ -150,6 +150,9 @@ document.addEventListener("DOMContentLoaded", function () {
       product8: "Bold Futuristic Corporate Portfolio",
       product8Description:
         "Template portfolio profesional dengan gaya futuristik dan bold untuk profil diri, karya kreatif dan lamaran kerja. Tersedia dalam tiga pilihan warna.",
+        product9: "Social Media Template – Sweet Swirls",
+      product9Description:
+        "Koleksi template media sosial bertema pink yang manis dan playful, dirancang untuk menampilkan produk cinnamon roll agar terlihat semakin menarik dan menggugah selera.",
 
       orderButton: "PESAN SEKARANG",
       previewButton: "LIHAT PREVIEW TEMPLATE",
@@ -253,6 +256,9 @@ document.addEventListener("DOMContentLoaded", function () {
       product8: "Bold Futuristic Corporate Portfolio",
       product8Description:
         "A bold, futuristic portfolio template for professional profiles, creative work and career applications. Available in three colour variations.",
+      product9: "Social Media Template – Sweet Swirls",
+product9Description:
+  "A charming pink-themed social media template collection featuring sweet and playful designs to showcase your cinnamon rolls and make them look even more irresistible.",
 
       orderButton: "ORDER NOW",
       previewButton: "PREVIEW TEMPLATE",
