@@ -8,22 +8,30 @@ document.addEventListener("DOMContentLoaded", function () {
     ID: "6282360512408", // Your Indonesian friend's WhatsApp
   };
 
-  let visitorCountry = "MY";
-  let currentLanguage = "id";
+  let visitorCountry = null;
+  let currentLanguage = "en";
   let currentCategory = "all";
 
-  // Currency follows the visitor's IP country, independently from language.
-  // Indonesia = IDR; all other countries default to MYR.
-  let currentCurrency = "MYR";
+  // MY and ID use local pricing; all other countries use USD.
+  let currentCurrency = null;
+
+  const PRODUCT_GUMROAD_URLS = {
+    product1: "https://sukadesk.gumroad.com/l/sukadonat-template",
+    product5: "https://sukadesk.gumroad.com/l/ourbread-template",
+  };
+  const INTERNATIONAL_USD_PRICE = 7;
 
   function formatProductPrice() {
     document
       .querySelectorAll(".product-card .product-price")
       .forEach((price) => {
-        price.textContent =
-          currentCurrency === "IDR"
-            ? price.dataset.priceIdr || "Rp 50.000"
-            : price.dataset.priceMyr || "RM 25.00";
+        if (currentCurrency === "USD") {
+          price.textContent = `$${INTERNATIONAL_USD_PRICE.toFixed(2)}`;
+        } else if (currentCurrency === "IDR") {
+          price.textContent = price.dataset.priceIdr || "Rp 50.000";
+        } else if (currentCurrency === "MYR") {
+          price.textContent = price.dataset.priceMyr || "RM 25.00";
+        }
       });
   }
 
@@ -35,23 +43,24 @@ document.addEventListener("DOMContentLoaded", function () {
       const location = await response.json();
       if (location && location.success && location.country_code) {
         const countryCode = location.country_code.toUpperCase();
-        visitorCountry = countryCode === "ID" ? "ID" : "MY";
+        visitorCountry = countryCode === "MY" || countryCode === "ID"
+          ? countryCode
+          : "OTHER";
 
-        // Indonesia uses Indonesian; all other countries use English.
         currentLanguage = countryCode === "ID" ? "id" : "en";
-
-        // Currency follows the visitor's IP country independently.
-        currentCurrency = countryCode === "ID" ? "IDR" : "MYR";
+        currentCurrency =
+          countryCode === "ID" ? "IDR" :
+          countryCode === "MY" ? "MYR" : "USD";
       } else {
-        visitorCountry = "MY";
+        visitorCountry = null;
         currentLanguage = "en";
-        currentCurrency = "MYR";
+        currentCurrency = null;
       }
     } catch (error) {
-      // If IP detection is unavailable, use English and MYR as fallbacks.
-      visitorCountry = "MY";
+      // Do not assume Malaysia when location detection fails.
+      visitorCountry = null;
       currentLanguage = "en";
-      currentCurrency = "MYR";
+      currentCurrency = null;
     }
 
     changeLanguage(currentLanguage);
@@ -517,6 +526,21 @@ product9Description:
         !productCard.dataset.selectedVariant
       ) {
         openProductDrawer(productCard);
+        return;
+      }
+
+      if (!visitorCountry || !currentCurrency) {
+        alert("Please wait while we detect your country, then try again.");
+        return;
+      }
+
+      if (visitorCountry === "OTHER") {
+        const gumroadUrl = PRODUCT_GUMROAD_URLS[productId];
+        if (gumroadUrl) {
+          window.location.href = gumroadUrl;
+        } else {
+          alert("Gumroad checkout is not available for this product yet.");
+        }
         return;
       }
 
