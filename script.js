@@ -169,10 +169,10 @@ document.addEventListener("DOMContentLoaded", function () {
         "Template portfolio profesional dengan gaya futuristik dan bold untuk profil diri, karya kreatif dan lamaran kerja. Tersedia dalam tiga pilihan warna.",
       product9: "Social Media Template – Sweet Swirls",
       product9Description:
-        "Koleksi template media sosial bertema pink yang manis dan playful, dirancang untuk menampilkan produk cinnamon roll agar terlihat semakin menarik dan menggugah selera.",
+        "Koleksi template media sosial bertema pink yang manis dan playful untuk Sweet Swirls.",
       product10: "Social Media Template – Doughe",
 product10Description:
-  "Koleksi template media sosial dengan perpaduan warna cokelat dan cream yang modern dan elegan, dirancang untuk menampilkan produk Dubai Chewy Cookies dengan tampilan yang premium, menarik dan menyegarkan.",
+  "Koleksi template media sosial dengan perpaduan warna cokelat dan cream yang modern dan elegan untuk Doughe",
 
       orderButton: "PESAN SEKARANG",
       previewButton: "LIHAT PREVIEW TEMPLATE",
@@ -278,10 +278,10 @@ product10Description:
         "A bold, futuristic portfolio template for professional profiles, creative work and career applications. Available in three colour variations.",
       product9: "Social Media Template – Sweet Swirls",
 product9Description:
-  "A charming pink-themed social media template collection featuring sweet and playful designs to showcase your cinnamon rolls and make them look even more irresistible.",
+  "A charming pink-themed social media template collection featuring sweet and playful designs for Sweet Swirls.",
       product10: "Social Media Template – Doughe",
 product10Description:
-  "A modern social media template collection featuring a warm brown and cream colour palette, designed to showcase Dubai Chewy Cookies with a premium, elegant and mouth-watering look.",
+  "A modern social media template collection featuring a warm brown and cream colour palette for Doughe.",
 
       orderButton: "ORDER NOW",
       previewButton: "PREVIEW TEMPLATE",
