@@ -17,7 +17,15 @@ document.addEventListener("DOMContentLoaded", function () {
 
   const PRODUCT_GUMROAD_URLS = {
     product1: "https://sukadesk.gumroad.com/l/sukadonat-template",
+    product2: "https://sukadesk.gumroad.com/l/sukapisang-template",
+    product3: "https://sukadesk.gumroad.com/l/thecoffe-template",
+    product4: "https://sukadesk.gumroad.com/l/Martabak-template",
     product5: "https://sukadesk.gumroad.com/l/ourbread-template",
+    product6: "https://sukadesk.gumroad.com/l/ourburger-template",
+    product7: "https://sukadesk.gumroad.com/l/berrydonut-template",
+    product8: "https://sukadesk.gumroad.com/l/portfolio-corporate-template",
+    product9: "https://sukadesk.gumroad.com/l/cinnamonrolls-template",
+    product10: "https://sukadesk.gumroad.com/l/rooue"
   };
   const INTERNATIONAL_USD_PRICE = 7;
 
@@ -159,9 +167,12 @@ document.addEventListener("DOMContentLoaded", function () {
       product8: "Bold Futuristic Corporate Portfolio",
       product8Description:
         "Template portfolio profesional dengan gaya futuristik dan bold untuk profil diri, karya kreatif dan lamaran kerja. Tersedia dalam tiga pilihan warna.",
-        product9: "Social Media Template – Sweet Swirls",
+      product9: "Social Media Template – Sweet Swirls",
       product9Description:
         "Koleksi template media sosial bertema pink yang manis dan playful, dirancang untuk menampilkan produk cinnamon roll agar terlihat semakin menarik dan menggugah selera.",
+      product10: "Social Media Template – Doughe",
+product10Description:
+  "Koleksi template media sosial dengan perpaduan warna cokelat dan cream yang modern dan elegan, dirancang untuk menampilkan produk Dubai Chewy Cookies dengan tampilan yang premium, menarik dan menyegarkan.",
 
       orderButton: "PESAN SEKARANG",
       previewButton: "LIHAT PREVIEW TEMPLATE",
@@ -268,6 +279,9 @@ document.addEventListener("DOMContentLoaded", function () {
       product9: "Social Media Template – Sweet Swirls",
 product9Description:
   "A charming pink-themed social media template collection featuring sweet and playful designs to showcase your cinnamon rolls and make them look even more irresistible.",
+      product10: "Social Media Template – Doughe",
+product10Description:
+  "A modern social media template collection featuring a warm brown and cream colour palette, designed to showcase Dubai Chewy Cookies with a premium, elegant and mouth-watering look.",
 
       orderButton: "ORDER NOW",
       previewButton: "PREVIEW TEMPLATE",
